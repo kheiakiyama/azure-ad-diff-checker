@@ -73,7 +73,7 @@ resource "azurerm_eventgrid_topic" "this" {
   name                = local.eventgrid_name
   location            = local.location
   resource_group_name = local.resource_group_name
-  input_schema        = "CloudEventSchemaV1_0"
+  input_schema        = "EventGridSchema"
   local_auth_enabled  = false
   tags                = var.tags
 }

@@ -7,17 +7,17 @@ export interface DiffEventPublisher {
 }
 
 export class EventGridDiffPublisher implements DiffEventPublisher {
-  private readonly client: EventGridPublisherClient<"CloudEvent">;
+  private readonly client: EventGridPublisherClient<"EventGrid">;
 
   constructor(
     endpoint: string,
     credential: TokenCredential,
     private readonly eventType: string,
-    private readonly eventSource: string
+    _eventSource: string
   ) {
     this.client = new EventGridPublisherClient(
       endpoint,
-      "CloudEvent",
+      "EventGrid",
       credential
     );
   }
@@ -25,10 +25,9 @@ export class EventGridDiffPublisher implements DiffEventPublisher {
   async publish(data: UserDiffEventData): Promise<void> {
     await this.client.send([
       {
-        type: this.eventType,
-        source: this.eventSource,
+        eventType: this.eventType,
         subject: `tenants/${data.tenantId}/users`,
-        datacontenttype: "application/json",
+        dataVersion: "1.0",
         data,
       },
     ]);

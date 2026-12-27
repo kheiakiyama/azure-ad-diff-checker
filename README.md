@@ -9,7 +9,7 @@ Microsoft Entra ID テナントのユーザー増減およびアカウント状�
   - Azure Event Grid（Push 配信・月 10 万オペレーション無料）により、Logic Apps のポーリング課金を完全排除
   - Log Analytics 日次キャップ（0.1 GB/日）＋ Azure Cost Management 予算アラート（デフォルト 100 円/月）を標準組込
 - **イベント駆動による疎結合**
-  - 検知（Azure Functions / TypeScript）と通知（Azure Logic Apps / Teams コネクタ）を **Azure Event Grid（CloudEvents 1.0）** で完全分離
+  - 検知（Azure Functions / TypeScript）と通知（Azure Logic Apps / Teams コネクタ）を **Azure Event Grid** で完全分離
   - 将来的に Slack やメールなど別通知先を追加する場合も、Event Grid サブスクリプションを追加するだけ
 - **柔軟な検知オプション（環境変数制御）**
   - Guest ユーザーの包含/除外、追加・削除・アカウント有効化/無効化の検知をそれぞれ環境変数で ON/OFF 可能
@@ -26,7 +26,7 @@ flowchart LR
     Graph["Microsoft Graph API\n(/users)"]
     Timer["Timer Trigger\n毎日 09:00 JST"] --> Func["Azure Functions (TypeScript)\nFlex Consumption (Always Ready=0)\n[Managed Identity]"]
     Func <--> Blob["Azure Blob Storage\n(スナップショット JSON)"]
-    Func -- "CloudEvents 1.0\n(差分あり時のみ)" --> EG["Azure Event Grid\n(Custom Topic)"]
+    Func -- "Event Grid\n(差分あり時のみ)" --> EG["Azure Event Grid\n(Custom Topic)"]
     EG -- "Push 配信" --> LA["Azure Logic Apps\n(Consumption)"]
     LA --> Teams["Microsoft Teams\n(複数メンション + Adaptive Card)"]
     Func -- "User.Read.All" --> Graph
