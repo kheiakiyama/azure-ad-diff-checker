@@ -71,7 +71,7 @@ module "entra_id_diff_checker" {
   teams_mention_user_upns = var.teams_mention_user_upns
 
   # IAM & Cost protection
-  grant_graph_permissions = true
+  grant_graph_permissions = false
   enable_budget_alert     = true
   monthly_budget_amount   = 100
   budget_alert_emails     = var.budget_alert_emails

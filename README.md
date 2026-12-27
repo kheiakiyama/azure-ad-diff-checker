@@ -78,14 +78,27 @@ module "entra_id_diff_checker" {
    - `terraform apply` 後、Azure Portal で作成された API Connection（`teams-<name_prefix>`）を開く
    - **API 接続の編集** → **承認（Authorize）** をクリックし、対象チャネルへの投稿権限を持つアカウントでサインインして保存する
 2. **Azure Functions アプリケーションのデプロイ**
-   - GitHub Releases の `entra-id-diff-checker-functions.zip`、またはローカルビルドした成果物をデプロイする：
+   - GitHub Releases の `entra-id-diff-checker-functions.zip`、またはローカルビルドした zip を Azure CLI でデプロイする（Node.js 24 ランタイム）：
      ```bash
      cd functions
      npm ci && npm run build
-     func azure functionapp publish <function_app_name>
+     npm prune --omit=dev
+     zip -r ../entra-id-diff-checker-functions.zip dist host.json package.json node_modules
+     az functionapp deployment source config-zip \
+       -g <resource_group_name> \
+       -n <function_app_name> \
+       --src ../entra-id-diff-checker-functions.zip
      ```
-3. **Graph API 権限（`grant_graph_permissions = false` の場合のみ）**
-   - Terraform 実行主体に Entra ID のアプリロール付与権限がない場合は `grant_graph_permissions = false` とし、出力される `function_app_principal_id` に対して Microsoft Graph の `User.Read.All`（アプリケーション権限）を手動付与する。
+3. **Graph API 権限（`grant_graph_permissions = false` の場合）**
+   - 最小権限運用として Terraform 実行用 SP に Entra ID の特権ロールを持たせない場合は `grant_graph_permissions = false` とし、出力される `function_app_principal_id` へ管理者アカウントで 1 回だけ `User.Read.All`（`df021288-bdef-4463-88db-98f22de89214`）を付与する：
+     ```bash
+     PRINCIPAL_ID="<function_app_principal_id>"
+     GRAPH_SP_ID=$(az ad sp show --id 00000003-0000-0000-c000-000000000000 --query id -o tsv)
+     az rest --method POST \
+       --uri "https://graph.microsoft.com/v1.0/servicePrincipals/${PRINCIPAL_ID}/appRoleAssignments" \
+       --headers "Content-Type=application/json" \
+       --body "{\"principalId\":\"${PRINCIPAL_ID}\",\"resourceId\":\"${GRAPH_SP_ID}\",\"appRoleId\":\"df021288-bdef-4463-88db-98f22de89214\"}"
+     ```
 
 > **初回実行の挙動について**：Blob Storage にスナップショットが存在しない初回実行時はベースラインを保存するのみで、Teams への通知は行われません。2 回目以降の実行から差分が通知されます。
 
