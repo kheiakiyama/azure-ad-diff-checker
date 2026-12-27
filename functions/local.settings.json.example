@@ -1,0 +1,19 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "node",
+    "TIMER_SCHEDULE": "0 0 0 * * *",
+    "SNAPSHOT_STORAGE_ACCOUNT_NAME": "stentradiffexample",
+    "SNAPSHOT_CONTAINER_NAME": "user-snapshots",
+    "SNAPSHOT_BLOB_NAME": "latest-users.json",
+    "EVENTGRID_TOPIC_ENDPOINT": "https://evgt-entra-diff.japaneast-1.eventgrid.azure.net/api/events",
+    "EVENTGRID_EVENT_TYPE": "com.kheiakiyama.entraid.users.diff-detected",
+    "AZURE_TENANT_ID": "00000000-0000-0000-0000-000000000000",
+    "DETECT_INCLUDE_GUESTS": "true",
+    "DETECT_ADDED": "true",
+    "DETECT_REMOVED": "true",
+    "DETECT_ACCOUNT_STATUS_CHANGE": "true",
+    "MAX_ITEMS_PER_CATEGORY": "20"
+  }
+}

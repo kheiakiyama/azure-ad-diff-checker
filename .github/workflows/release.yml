@@ -1,0 +1,42 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and Publish Functions Package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: functions/package-lock.json
+
+      - name: Build and test Functions
+        working-directory: functions
+        run: |
+          npm ci
+          npm run typecheck
+          npm run build
+          npm test
+
+      - name: Package production zip
+        working-directory: functions
+        run: |
+          npm prune --omit=dev
+          zip -r ../entra-id-diff-checker-functions.zip dist host.json package.json node_modules
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: entra-id-diff-checker-functions.zip

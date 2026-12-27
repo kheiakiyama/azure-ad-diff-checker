@@ -1,0 +1,29 @@
+{
+  "name": "entra-id-diff-checker-functions",
+  "version": "2.0.0",
+  "description": "Serverless Entra ID user diff detector for Azure Functions (TypeScript v4)",
+  "main": "dist/src/functions/*.js",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "clean": "rm -rf dist",
+    "build": "tsc",
+    "watch": "tsc -w",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "package": "npm run clean && npm run build"
+  },
+  "dependencies": {
+    "@azure/eventgrid": "^5.10.0",
+    "@azure/functions": "^4.6.0",
+    "@azure/identity": "^4.6.0",
+    "@azure/storage-blob": "^12.26.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
