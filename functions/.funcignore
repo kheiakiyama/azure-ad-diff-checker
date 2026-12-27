@@ -1,0 +1,11 @@
+.git*
+.vscode
+local.settings.json
+local.settings.json.example
+src
+tests
+tsconfig.json
+vitest.config.ts
+coverage
+*.ts
+*.map
