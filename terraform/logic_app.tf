@@ -68,6 +68,79 @@ locals {
       }
     }
     actions = {
+      Initialize_Mention_Tokens = {
+        type = "InitializeVariable"
+        inputs = {
+          variables = [
+            {
+              name  = "mentionTokens"
+              type  = "string"
+              value = ""
+            }
+          ]
+        }
+        runAfter = {}
+      }
+      Initialize_Added_Lines = {
+        type = "InitializeVariable"
+        inputs = {
+          variables = [
+            {
+              name  = "addedLines"
+              type  = "string"
+              value = ""
+            }
+          ]
+        }
+        runAfter = {
+          Initialize_Mention_Tokens = ["Succeeded"]
+        }
+      }
+      Initialize_Removed_Lines = {
+        type = "InitializeVariable"
+        inputs = {
+          variables = [
+            {
+              name  = "removedLines"
+              type  = "string"
+              value = ""
+            }
+          ]
+        }
+        runAfter = {
+          Initialize_Added_Lines = ["Succeeded"]
+        }
+      }
+      Initialize_Enabled_Lines = {
+        type = "InitializeVariable"
+        inputs = {
+          variables = [
+            {
+              name  = "enabledLines"
+              type  = "string"
+              value = ""
+            }
+          ]
+        }
+        runAfter = {
+          Initialize_Removed_Lines = ["Succeeded"]
+        }
+      }
+      Initialize_Disabled_Lines = {
+        type = "InitializeVariable"
+        inputs = {
+          variables = [
+            {
+              name  = "disabledLines"
+              type  = "string"
+              value = ""
+            }
+          ]
+        }
+        runAfter = {
+          Initialize_Enabled_Lines = ["Succeeded"]
+        }
+      }
       # Handle Event Grid Webhook Subscription Validation handshake automatically
       Check_Subscription_Validation = {
         type = "If"
@@ -81,7 +154,9 @@ locals {
             }
           ]
         }
-        runAfter = {}
+        runAfter = {
+          Initialize_Disabled_Lines = ["Succeeded"]
+        }
         actions = {
           Respond_Validation_Code = {
             type = "Response"
@@ -97,79 +172,6 @@ locals {
         }
         else = {
           actions = {
-            Initialize_Mention_Tokens = {
-              type = "InitializeVariable"
-              inputs = {
-                variables = [
-                  {
-                    name  = "mentionTokens"
-                    type  = "string"
-                    value = ""
-                  }
-                ]
-              }
-              runAfter = {}
-            }
-            Initialize_Added_Lines = {
-              type = "InitializeVariable"
-              inputs = {
-                variables = [
-                  {
-                    name  = "addedLines"
-                    type  = "string"
-                    value = ""
-                  }
-                ]
-              }
-              runAfter = {
-                Initialize_Mention_Tokens = ["Succeeded"]
-              }
-            }
-            Initialize_Removed_Lines = {
-              type = "InitializeVariable"
-              inputs = {
-                variables = [
-                  {
-                    name  = "removedLines"
-                    type  = "string"
-                    value = ""
-                  }
-                ]
-              }
-              runAfter = {
-                Initialize_Added_Lines = ["Succeeded"]
-              }
-            }
-            Initialize_Enabled_Lines = {
-              type = "InitializeVariable"
-              inputs = {
-                variables = [
-                  {
-                    name  = "enabledLines"
-                    type  = "string"
-                    value = ""
-                  }
-                ]
-              }
-              runAfter = {
-                Initialize_Removed_Lines = ["Succeeded"]
-              }
-            }
-            Initialize_Disabled_Lines = {
-              type = "InitializeVariable"
-              inputs = {
-                variables = [
-                  {
-                    name  = "disabledLines"
-                    type  = "string"
-                    value = ""
-                  }
-                ]
-              }
-              runAfter = {
-                Initialize_Enabled_Lines = ["Succeeded"]
-              }
-            }
             # Resolve @mention tokens for all configured UPNs
             For_each_Mention_User = {
               type    = "Foreach"
@@ -179,9 +181,7 @@ locals {
                   repetitions = 1
                 }
               }
-              runAfter = {
-                Initialize_Disabled_Lines = ["Succeeded"]
-              }
+              runAfter = {}
               actions = {
                 Get_at_mention_token_for_a_user = {
                   type = "ApiConnection"
