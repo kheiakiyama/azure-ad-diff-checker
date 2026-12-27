@@ -115,6 +115,12 @@ resource "azurerm_function_app_flex_consumption" "this" {
   }
 
   app_settings = {
+    # Workaround for azurerm provider injecting an empty AccountKey connection string
+    "AzureWebJobsStorage"                 = ""
+    "AzureWebJobsStorage__accountName"    = azurerm_storage_account.this.name
+    "AzureWebJobsStorage__blobServiceUri" = azurerm_storage_account.this.primary_blob_endpoint
+    "AzureWebJobsStorage__credential"     = "managedidentity"
+
     "TIMER_SCHEDULE"                = var.timer_schedule
     "SNAPSHOT_STORAGE_ACCOUNT_NAME" = azurerm_storage_account.this.name
     "SNAPSHOT_CONTAINER_NAME"       = azurerm_storage_container.snapshots.name

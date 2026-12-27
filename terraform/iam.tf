@@ -4,7 +4,7 @@
 
 resource "azurerm_role_assignment" "func_storage_blob_contributor" {
   scope                = azurerm_storage_account.this.id
-  role_definition_name = "Storage Blob Data Contributor"
+  role_definition_name = "Storage Blob Data Owner"
   principal_id         = azurerm_function_app_flex_consumption.this.identity[0].principal_id
 }
 
