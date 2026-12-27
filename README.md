@@ -43,9 +43,9 @@ flowchart LR
 | `DETECT_ACCOUNT_STATUS_CHANGE` | `true` | 既存ユーザーの有効化／無効化（`accountEnabled` 変化）の検知 ON/OFF |
 | `MAX_ITEMS_PER_CATEGORY` | `20` | 1 カテゴリあたり通知に含める最大件数（超過時はサマリー件数で通知） |
 
-## クイックスタート（Terraform / Terrakube）
+## クイックスタート（Terraform）
 
-`terraform/` は再利用可能な Terraform モジュールとして設計されています。Terrakube（例：`home-lab` リポジトリ）やローカル Terraform から直接参照できます。完全な例は [`examples/terrakube/main.tf`](examples/terrakube/main.tf) を参照してください。
+`terraform/` は再利用可能な Terraform モジュールとして設計されています。ローカルの Terraform や各種 Terraform 実行基盤（HCP Terraform など）から直接参照できます。完全な例は [`examples/basic/main.tf`](examples/basic/main.tf) を参照してください。
 
 ```hcl
 module "entra_id_diff_checker" {

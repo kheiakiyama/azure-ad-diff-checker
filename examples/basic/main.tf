@@ -1,4 +1,4 @@
-# Example configuration for deploying via Terrakube (e.g. kheiakiyama/home-lab)
+# Basic example for deploying azure-ad-diff-checker with Terraform
 
 terraform {
   required_version = ">= 1.6.0"
@@ -50,8 +50,7 @@ variable "budget_alert_emails" {
 }
 
 module "entra_id_diff_checker" {
-  # Pin to a release tag in production (e.g. ?ref=v2.0.0)
-  source = "github.com/kheiakiyama/azure-ad-diff-checker//terraform?ref=rebuild-v2"
+  source = "github.com/kheiakiyama/azure-ad-diff-checker//terraform?ref=v2.0.0"
 
   name_prefix         = "entra-diff"
   resource_group_name = "rg-entra-diff-checker"
@@ -77,13 +76,16 @@ module "entra_id_diff_checker" {
   budget_alert_emails     = var.budget_alert_emails
 
   tags = {
-    managed_by = "terrakube"
-    repository = "home-lab"
+    managed_by = "terraform"
   }
 }
 
 output "function_app_name" {
   value = module.entra_id_diff_checker.function_app_name
+}
+
+output "function_app_principal_id" {
+  value = module.entra_id_diff_checker.function_app_principal_id
 }
 
 output "teams_api_connection_id" {
