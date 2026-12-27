@@ -50,7 +50,7 @@ variable "budget_alert_emails" {
 }
 
 module "entra_id_diff_checker" {
-  source = "github.com/kheiakiyama/azure-ad-diff-checker//terraform?ref=v2.0.0"
+  source = "github.com/kheiakiyama/azure-ad-diff-checker//terraform?ref=v2.0.1"
 
   name_prefix         = "entra-diff"
   resource_group_name = "rg-entra-diff-checker"

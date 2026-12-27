@@ -1,6 +1,6 @@
 {
   "name": "entra-id-diff-checker-functions",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Serverless Entra ID user diff detector for Azure Functions (TypeScript v4)",
   "main": "dist/src/functions/*.js",
   "engines": {
